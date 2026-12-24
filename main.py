@@ -1,4 +1,4 @@
-import sys
+import os, sys
 from collections import deque
 
 # 2x4 sliding puzzle: only 7!/2 = 2520 states are reachable. BFS once from the
@@ -38,7 +38,11 @@ _TABLE = _build_table()
 
 
 def main():
-    data = sys.stdin.buffer.read().split()
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    name = next((fn for fn in sorted(os.listdir(in_dir)) if fn.endswith(".in")), None)
+    if name is None: return
+    data = open(os.path.join(in_dir, name), "rb").read().split()
     if not data:
         return
     t = int(data[0])
@@ -50,7 +54,8 @@ def main():
             out.append('-1')
             continue
         out.append(str(_TABLE.get(s, -1)))
-    sys.stdout.write('\n'.join(out) + ('\n' if out else ''))
+    os.makedirs(out_dir, exist_ok=True)
+    open(os.path.join(out_dir, name[:-3] + ".out"), "w").write('\n'.join(out) + ('\n' if out else ''))
 
 
 if __name__ == '__main__':
