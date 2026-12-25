@@ -25,9 +25,10 @@ def _build_table():
         d = dist[s] + 1
         b = s.index('0')
         for nb in NEIGH[b]:
-            lst = list(s)
-            lst[b], lst[nb] = lst[nb], lst[b]
-            t = ''.join(lst)
+            if b < nb:
+                t = s[:b] + s[nb] + s[b+1:nb] + s[b] + s[nb+1:]
+            else:
+                t = s[:nb] + s[b] + s[nb+1:b] + s[nb] + s[b+1:]
             if t not in dist:
                 dist[t] = d
                 q.append(t)
